@@ -1,0 +1,4 @@
+"MacAddress","Description","List"
+"00-00-5E-00-53-20","Example VM","Allow"
+"00-00-5E-00-53-21","Example virtual router MAC","Allow"
+"00-00-5E-00-53-22","Example camera","Allow"

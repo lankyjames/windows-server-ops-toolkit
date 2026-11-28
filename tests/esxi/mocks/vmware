@@ -1,0 +1,3 @@
+#!/bin/sh
+# Mock of the ESXi "vmware" command.
+printf 'VMware ESXi 8.0.3 build-0000000\nVMware ESXi 8.0 Update 3\n'

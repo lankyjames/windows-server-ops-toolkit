@@ -1,0 +1,24 @@
+DNS Server log file creation at 11/27/2026 9:00:00 AM UTC
+Log file wrap at 11/27/2026 9:00:00 AM
+
+Message logging key (for packets - other items use a subset of these fields):
+	Field #  Information         Values
+	-------  -----------         ------
+	   1     Date
+	   2     Time
+	   3     Thread ID
+	   4     Context
+	   5     Internal packet identifier
+	   6     UDP/TCP indicator
+	   7     Send/Receive indicator
+	   8     Remote IP
+
+11/27/2026 9:01:02 AM 0E64 PACKET  000001A2B3C4D5E6 UDP Rcv 192.0.2.25      6e1b   Q [0001   D   NOERROR] A      (3)www(7)example(3)com(0)
+11/27/2026 9:01:02 AM 0E64 PACKET  000001A2B3C4D5E6 UDP Snd 192.0.2.25      6e1b R Q [8081   DR  NOERROR] A      (3)www(7)example(3)com(0)
+11/27/2026 9:01:03 AM 0E64 PACKET  000001A2B3C4D600 UDP Snd 198.51.100.53   91aa   Q [0001   D   NOERROR] A      (4)mail(7)example(3)net(0)
+11/27/2026 9:01:03 AM 0E64 PACKET  000001A2B3C4D600 UDP Rcv 198.51.100.53   91aa R Q [8081   DR  NOERROR] A      (4)mail(7)example(3)net(0)
+11/27/2026 9:01:04 AM 0E68 PACKET  000001A2B3C4D700 UDP Rcv 192.0.2.26      0a1c   Q [0001   D   NOERROR] AAAA   (3)www(7)example(3)com(0)
+11/27/2026 9:01:05 AM 0E68 PACKET  000001A2B3C4D800 TCP Rcv 192.0.2.25      0a1d   Q [0001   D   NOERROR] SRV    (5)_ldap(4)_tcp(2)dc(6)_msdcs(4)corp(7)example(3)com(0)
+11/27/2026 9:01:06 AM 0E68 PACKET  000001A2B3C4D900 UDP Rcv 2001:db8::25    0a1e   Q [0001   D   NOERROR] A      (3)app(7)example(3)com(0)
+11/27/2026 9:01:07 AM 0E68 PACKET  000001A2B3C4DA00 UDP Rcv 127.0.0.1       0a1f   Q [0001   D   NOERROR] A      (9)localhost(0)
+11/27/2026 9:01:08 AM 0E68 PACKET  000001A2B3C4DB00 UDP Rcv 192.0.2.30      0a20   N [2400   A   NOERROR] SOA    (4)corp(7)example(3)com(0)

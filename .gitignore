@@ -1,0 +1,15 @@
+*.log
+*.csv
+!examples/*.csv
+!examples/*.log
+TestResults/
+testResults.xml
+coverage.xml
+out/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store

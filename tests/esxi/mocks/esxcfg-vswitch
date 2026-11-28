@@ -1,0 +1,3 @@
+#!/bin/sh
+# Mock of esxcfg-vswitch.
+printf 'Switch Name  Num Ports  Used Ports  Uplinks\nvSwitch0     2560       6           vmnic0,vmnic1\n'

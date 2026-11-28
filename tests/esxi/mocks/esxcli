@@ -1,0 +1,32 @@
+#!/bin/sh
+# Mock of esxcli for tests: returns synthetic output; the second stats call shows more drops.
+state_dir=${MOCK_STATE_DIR:-/tmp}
+case "$*" in
+  "network nic list")
+    cat <<'OUT'
+Name    PCI Device    Driver   Admin Status  Link Status  Speed  Duplex  MAC Address         MTU   Description
+------  ------------  -------  ------------  -----------  -----  ------  -----------------   ----  -----------
+vmnic0  0000:31:00.0  bnxtnet  Up            Up           10000  Full    00:00:5e:00:53:01   1500  Example 10GbE adapter
+vmnic1  0000:31:00.1  bnxtnet  Up            Up           10000  Full    00:00:5e:00:53:02   1500  Example 10GbE adapter
+OUT
+    ;;
+  "network nic get -n "*)
+    printf '   Driver Info:\n         Driver: bnxtnet\n         Firmware Version: 1.2.3\n   Link Status: Up\n   Name: %s\n' "${6:-unknown}"
+    ;;
+  "network nic stats get -n "*)
+    nic=$6
+    count_file="$state_dir/$nic.count"
+    n=$(cat "$count_file" 2>/dev/null || echo 0)
+    n=$((n + 1))
+    echo "$n" >"$count_file"
+    drops=$((100 * n))
+    printf 'NIC statistics for %s\n   Packets received: %s\n   Packets sent: 5000\n   Receive packets dropped: %s\n   Total receive errors: 0\n' "$nic" "$((10000 * n))" "$drops"
+    ;;
+  "software vib list")
+    printf 'Name      Version   Vendor\nbnxtnet   999.1.0   EXAMPLE\nesx-base  8.0.3     VMware\n'
+    ;;
+  *)
+    echo "mock esxcli: unsupported arguments: $*" >&2
+    exit 1
+    ;;
+esac
